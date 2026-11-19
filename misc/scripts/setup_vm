@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+# curl -fsSL https://raw.githubusercontent.com/thomascpowell/dotfiles/main/misc/scripts/setup_vm | bash
+set -euo pipefail
+
+repo="https://raw.githubusercontent.com/thomascpowell/dotfiles/main"
+
+mkdir -p ~/.config/tmux
+curl -fsSL "$repo/modules/tmux/config/tmux.conf" -o ~/.config/tmux/tmux.conf
+echo "installed: ~/.config/tmux/tmux.conf"
+
+if ! grep -qx 'export EDITOR=vim' ~/.bashrc 2>/dev/null; then
+  echo 'export EDITOR=vim' >> ~/.bashrc
+fi
