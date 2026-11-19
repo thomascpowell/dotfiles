@@ -7,10 +7,6 @@ vim.keymap.set("n", "<leader><tab>", ":b<space><Tab>")
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
 
 -- format
-vim.keymap.set("n", "<leader>lf", function()
-  require("conform").format({ async = true, lsp_fallback = true })
-end, { desc = "Format with Conform" })
-
 vim.keymap.set("n", "<leader>lf", function() vim.lsp.buf.format({ async = true }) end, vim.opts)
 
 -- code action

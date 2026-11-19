@@ -26,7 +26,7 @@ background = 0A0A0A
 foreground = DEEEED
 
 background-opacity = 0.7
-background-blur = 10
+background-blur = 15
 
 cursor-color = deeeed
 selection-background = 7a7a7a
