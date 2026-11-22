@@ -70,6 +70,29 @@ vim.diagnostic.config({
   severity_sort = true,
 })
 
+-- table formatter
+local function table_format(opts)
+  local l1, l2 = opts.line1, opts.line2
+  local lines = vim.api.nvim_buf_get_lines(0, l1 - 1, l2, false)
+  local sep = "^[%s|:%-]*%-[%s|:%-]*$"
+  local has_sep = function() for _, l in ipairs(lines)
+    do if l:match(sep) then return true end end
+  end
+  if not has_sep() then
+    local ncols = select(2, lines[1]:gsub("|", "")) - 1
+    vim.api.nvim_buf_set_lines(0, l1, l1, false, { "|" .. string.rep("---|", ncols) })
+    l2 = l2 + 1
+  end
+  vim.cmd(l1 .. "," .. l2 .. [[!tr -s " " | column -t -s '|' -o '|']])
+  lines = vim.api.nvim_buf_get_lines(0, l1 - 1, l2, false)
+  for i, l in ipairs(lines) do
+    if l:match(sep) then lines[i] = l:gsub(" ", "-"):gsub("|%-", "| "):gsub("%-|", " |") end
+  end
+  vim.api.nvim_buf_set_lines(0, l1 - 1, l2, false, lines)
+end
+vim.api.nvim_create_user_command("Table", table_format, { range = true })
+
+-- writing mode
 local function writing_mode()
   local opt = vim.opt_local
   opt.wrap = true

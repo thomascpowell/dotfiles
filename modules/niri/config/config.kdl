@@ -141,7 +141,7 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
     Mod+E { spawn-sh "emoji"; }
-    Mod+A { spawn-sh "accent"; }
+    Mod+A { spawn-sh "unicode"; }
 
     Mod+O repeat=false { toggle-overview; }
     Mod+Q repeat=false { close-window; }
