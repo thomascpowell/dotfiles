@@ -11,7 +11,8 @@
         typst
         rust-analyzer
         rustfmt
-        pyright
+        basedpyright
+        ruff
         typescript-language-server
         svelte-language-server
         vscode-langservers-extracted

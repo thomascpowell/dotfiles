@@ -16,8 +16,12 @@ vim.pack.add({
 })
 
 -- lsp
-vim.lsp.enable({ "svelte", "ts_ls", "html", "emmetls", "cssls", "phpactor", "gopls", "lua_ls", "pyright", "clangd",
-  "rust_analyzer", "bashls", "tinymist", "nixd" })
+vim.lsp.enable({ "svelte", "ts_ls", "html", "emmetls", "cssls", "phpactor", "gopls", "lua_ls", "basedpyright", "ruff",
+  "clangd", "rust_analyzer", "bashls", "tinymist", "nixd" })
+
+vim.lsp.config("ruff", {
+  on_attach = function(client) client.server_capabilities.hoverProvider = false end,
+})
 
 -- colorscheme
 local lackluster = require("lackluster")
