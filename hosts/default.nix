@@ -11,6 +11,7 @@ let
 
   unfreePackages = [
     "claude-code"
+    "antigravity-cli"
   ];
 
   allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) unfreePackages;
