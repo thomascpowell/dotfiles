@@ -7,17 +7,17 @@ vim.keymap.set("n", "<leader><tab>", ":b<space><Tab>")
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
 
 -- format
-vim.keymap.set("n", "<leader>lf", function() vim.lsp.buf.format({ async = true }) end, vim.opts)
+vim.keymap.set("n", "<leader>lf", function() vim.lsp.buf.format({ async = true }) end, { desc = "Format buffer" })
 
 -- code action
-vim.keymap.set("n", "<leader>la", function() vim.lsp.buf.code_action() end, vim.opts)
+vim.keymap.set("n", "<leader>la", function() vim.lsp.buf.code_action() end, { desc = "Code action" })
 
 -- diagnostic
 vim.keymap.set("n", "<leader>k", function()
   vim.diagnostic.open_float(nil, {
     border = "rounded",
   })
-end, vim.opts)
+end, { desc = "Line diagnostics" })
 
 -- info
 vim.keymap.set('n', 'K', function()
@@ -40,11 +40,9 @@ vim.api.nvim_create_autocmd("RecordingLeave", {
 
 -- styles
 vim.opt.termguicolors = true
-vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none", })
 vim.opt.fillchars = { eob = " " }
 vim.opt.number = true
-vim.opt.termguicolors = true
-vim.opt.shortmess = "IatIcCfsSFW"
+vim.opt.shortmess = "IatcCfsSFW"
 vim.opt.cmdheight = 0
 vim.opt.wrap = false
 

@@ -4,7 +4,7 @@ vim.pack.add({
   { src = "https://github.com/stevearc/oil.nvim" },
   { src = "https://github.com/nvim-mini/mini.icons" },
   { src = "https://github.com/nvim-mini/mini.hipatterns" },
-  { src = "https://github.com/nvim-treesitter/nvim-treesitter", branch = "main" },
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
   { src = "https://github.com/nvim-telescope/telescope.nvim", },
   { src = "https://github.com/nvim-lua/plenary.nvim" },
   { src = "https://github.com/neovim/nvim-lspconfig" },
@@ -16,7 +16,7 @@ vim.pack.add({
 })
 
 -- lsp
-vim.lsp.enable({ "svelte", "ts_ls", "html", "emmetls", "cssls", "phpactor", "gopls", "lua_ls", "basedpyright", "ruff",
+vim.lsp.enable({ "svelte", "ts_ls", "html", "emmet_ls", "cssls", "phpactor", "gopls", "lua_ls", "basedpyright", "ruff",
   "clangd", "rust_analyzer", "bashls", "tinymist", "nixd" })
 
 vim.lsp.config("ruff", {
@@ -58,17 +58,26 @@ require("oil").setup({
 })
 
 -- treesitter
-local default_parsers = { "typescript", "javascript", "css", "svelte", "rust", "python", "c", "bash", "php", 'diff',
-  'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', "typst", "nix" }
+local default_parsers = {
+  "typescript", "tsx", "javascript", "css", "svelte", "rust", "python", "go", "c",
+  "bash", "php", "diff", "html", "lua", "luadoc", "markdown", "markdown_inline",
+  "query", "typst", "nix",
+}
 
-require("nvim-treesitter").setup({
-  ensure_installed = default_parsers,
-  highlight = { enable = true },
-})
+local ts = require("nvim-treesitter")
+ts.setup()
+local installed = ts.get_installed()
+local missing = vim.tbl_filter(function(lang)
+  return not vim.list_contains(installed, lang)
+end, default_parsers)
+if #missing > 0 then
+  ts.install(missing)
+end
 
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = default_parsers,
-  callback = function() vim.treesitter.start() end,
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(args)
+    pcall(vim.treesitter.start, args.buf)
+  end,
 })
 
 -- telescope

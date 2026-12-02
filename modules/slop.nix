@@ -80,10 +80,18 @@
         };
 
         home.packages = [ pkgs.antigravity-cli ];
-        home.file.".gemini/antigravity-cli/settings.json".text = builtins.toJSON {
-          permissions = {
-            allow = agyCommands permissions.allow_command;
-            deny = agyCommands permissions.deny_command;
+        home.file.".gemini/antigravity-cli/settings.json" = {
+          force = true;
+          text = builtins.toJSON {
+            agentMode = "auto";
+            allowNonWorkspaceAccess = true;
+            editorMode = "vim";
+            notifications = true;
+            vimInsertFirst = true;
+            permissions = {
+              allow = agyCommands permissions.allow_command;
+              deny = agyCommands permissions.deny_command;
+            };
           };
         };
       };
