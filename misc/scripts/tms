@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 dir=$(pwd | xargs basename)
 [ "$TERM_PROGRAM" = tmux ] && tmux rename-session "$dir" && exit;

@@ -68,6 +68,14 @@
               deny = claudeCommands permissions.deny_command;
               disableBypassPermissionsMode = "disable";
             };
+            spinnerVerbs = {
+              mode = "replace";
+              verbs = [
+                "Slopping"
+                "Tokenmaxxing"
+                "Boondoggling"
+              ];
+            };
           };
         };
 

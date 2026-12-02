@@ -1,14 +1,11 @@
 {
-  flake.homeModules.zsh =
-    {
-      lib,
-      config,
-      pkgs,
-      ...
-    }:
+  flake.homeModules.zsh = {
+    home.sessionVariables.EDITOR = "nvim";
+    home.sessionPath = [ "$HOME/.local/bin" ];
 
-    {
-      home.packages = lib.optionals config.device.is_nixos [ pkgs.zsh ];
-      home.file.".zshrc".source = ./config/.zshrc;
+    programs.zsh = {
+      enable = true;
+      initContent = builtins.readFile ./config/.zshrc;
     };
+  };
 }

@@ -1,4 +1,0 @@
-#!/bin/sh
-
-BOOK="$(fd -e pdf . ~/books | fzf --preview 'pdfinfo {}')"
-[ -n "$BOOK" ] && zathura "$BOOK" &

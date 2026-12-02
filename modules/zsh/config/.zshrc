@@ -1,6 +1,3 @@
-profile="/etc/profiles/per-user/$USERNAME"
-. "$profile/etc/profile.d/hm-session-vars.sh"
-
 function y() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
 	command yazi "$@" --cwd-file="$tmp"
@@ -9,14 +6,8 @@ function y() {
 	rm -f -- "$tmp"
 }
 
-export EDITOR='nvim'
-export PAGER='less'
-export TERM='xterm-256color'
-
-autoload -U compinit
 zstyle ':completion:*' menu select
 zmodload zsh/complist
-compinit
 
 bindkey -v
 alias td='tmux detach'
@@ -25,14 +16,10 @@ alias trs='tmux rename-session'
 alias ga='git add'
 alias gc='git commit'
 alias gp='git push'
-[[ "$(uname -s)" == "Linux" ]] && alias open='xdg-open';
+
+[[ "$(uname -s)" == "Linux" ]] && alias open='xdg-open'
 
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 
-export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
-export PATH="$BUN_INSTALL/bin:$PATH"
-export PATH="$HOME/.cargo/bin:$PATH"
-export PATH="$HOME/.nix-profile/bin:$PATH"
-
-eval fastfetch
+fastfetch
