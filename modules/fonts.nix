@@ -6,6 +6,9 @@
       lib,
       ...
     }:
+    let
+      inherit (config.theme) fonts;
+    in
     {
       home.packages = lib.optionals config.device.is_nixos (
         with pkgs;
@@ -21,18 +24,18 @@
         enable = true;
         defaultFonts = {
           serif = [
-            "Inter"
-            "Apple Color Emoji"
+            fonts.sans
+            fonts.emoji
           ];
           sansSerif = [
-            "Inter"
-            "Apple Color Emoji"
+            fonts.sans
+            fonts.emoji
           ];
           monospace = [
-            "JetBrainsMono Nerd Font Mono"
-            "Apple Color Emoji"
+            fonts.mono
+            fonts.emoji
           ];
-          emoji = [ "Apple Color Emoji" ];
+          emoji = [ fonts.emoji ];
         };
 
         configFile.system-ui = {

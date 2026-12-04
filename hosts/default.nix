@@ -72,10 +72,5 @@ in
       pkgs = mkPkgs "aarch64-darwin";
       modules = [ hosts.m2.home ];
     };
-
-    flake.homeConfigurations.thinkpad = home-manager.lib.homeManagerConfiguration {
-      pkgs = mkPkgs "x86_64-linux";
-      modules = [ hosts.thinkpad.home ];
-    };
   };
 }

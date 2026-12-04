@@ -6,6 +6,9 @@
       pkgs,
       ...
     }:
+    let
+      inherit (config.theme) colors fonts;
+    in
     {
       home.packages = with pkgs; [
         rofi
@@ -104,26 +107,26 @@
           y-offset: 0;
           width: ${toString (config.device.dpi * 6)};
           items: 5;
-          lack: #708090;
-          luster: #deeeed;
-          orange: #ffaa88;
-          green: #789978;
-          blue: #7788AA;
-          red: #D70000;
-          black: #000000;
-          gray1: #080808;
-          gray2: #191919;
-          gray3: #2a2a2a;
-          gray4: #444444;
-          gray5: #555555;
-          gray6: #7a7a7a;
-          gray7: #aaaaaa;
-          gray8: #cccccc;
-          gray9: #DDDDDD;
+          lack: ${colors.lack};
+          luster: ${colors.luster};
+          orange: ${colors.orange};
+          green: ${colors.green};
+          blue: ${colors.blue};
+          red: ${colors.red};
+          black: ${colors.black};
+          gray1: ${colors.gray1};
+          gray2: ${colors.gray2};
+          gray3: ${colors.gray3};
+          gray4: ${colors.gray4};
+          gray5: ${colors.gray5};
+          gray6: ${colors.gray6};
+          gray7: ${colors.gray7};
+          gray8: ${colors.gray8};
+          gray9: ${colors.gray9};
         }
 
         * {
-          font: "system-ui 18";
+          font: "${fonts.ui} 18";
           border-radius: 5px;
           background-color: transparent;
           text-color: @gray9;
