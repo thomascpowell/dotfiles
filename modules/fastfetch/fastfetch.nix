@@ -1,13 +1,8 @@
 {
   flake.homeModules.fastfetch =
+    { pkgs, ... }:
     {
-      lib,
-      config,
-      pkgs,
-      ...
-    }:
-    {
-      home.packages = lib.optionals config.device.is_nixos [ pkgs.fastfetch ];
+      home.packages = [ pkgs.fastfetch ];
       xdg.configFile."fastfetch" = {
         source = ./config;
         recursive = true;

@@ -7,4 +7,14 @@
         setSocketVariable = true;
       };
     };
+
+  flake.darwinModules.docker =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = with pkgs; [
+        colima
+        docker-client
+        docker-compose
+      ];
+    };
 }

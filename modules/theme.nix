@@ -325,7 +325,7 @@
         };
       };
 
-      config = {
+      config = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         gtk = {
           enable = true;
           theme = {

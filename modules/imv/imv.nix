@@ -1,13 +1,8 @@
 {
   flake.homeModules.imv =
+    { pkgs, ... }:
     {
-      lib,
-      config,
-      pkgs,
-      ...
-    }:
-    {
-      home.packages = lib.optionals config.device.is_nixos [ pkgs.imv ];
+      home.packages = [ pkgs.imv ];
       xdg.configFile."imv" = {
         source = ./config;
         recursive = true;

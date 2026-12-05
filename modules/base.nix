@@ -34,7 +34,7 @@ in
     };
 
   flake.homeModules.base =
-    { pkgs, ... }:
+    { config, ... }:
     {
       imports = [
         homeModules.device
@@ -44,7 +44,7 @@ in
       ];
 
       home.username = "t";
-      home.homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/t" else "/home/t";
+      home.homeDirectory = if config.device.is_nixos then "/home/t" else "/Users/t";
       home.stateVersion = "26.05";
     };
 }

@@ -3,20 +3,16 @@
     {
       config,
       pkgs,
-      lib,
       ...
     }:
     let
       inherit (config.theme) fonts;
     in
     {
-      home.packages = lib.optionals config.device.is_nixos (
-        with pkgs;
-        [
-          nerd-fonts.jetbrains-mono
-          inter
-        ]
-      );
+      home.packages = with pkgs; [
+        nerd-fonts.jetbrains-mono
+        inter
+      ];
 
       home.file.".local/share/fonts/AppleColorEmoji.ttf".source = ../misc/emoji/emoji.ttf;
 
@@ -48,5 +44,14 @@
           };
         };
       };
+    };
+
+  flake.darwinModules.fonts =
+    { pkgs, ... }:
+    {
+      fonts.packages = with pkgs; [
+        nerd-fonts.jetbrains-mono
+        inter
+      ];
     };
 }

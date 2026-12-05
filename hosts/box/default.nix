@@ -19,7 +19,6 @@ in
       ./hardware-configuration.nix
       nixosModules.base
       nixosModules.docker
-      nixosModules.adguard
     ];
 
     networking.hostName = "box";

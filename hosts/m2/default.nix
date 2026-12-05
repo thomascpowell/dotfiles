@@ -1,7 +1,7 @@
 { config, ... }:
 
 let
-  inherit (config.flake) homeModules;
+  inherit (config.flake) darwinModules homeModules;
 in
 
 {
@@ -10,12 +10,32 @@ in
     {
       imports = [
         homeModules.base
-        homeModules.aerospace
+        homeModules.theme
+        homeModules.ghostty
+        homeModules.mpv
+        homeModules.vesktop
+        homeModules.slop
       ];
 
       device.hostname = "m2";
+      device.is_darwin = true;
 
-      programs.home-manager.enable = true;
       home.sessionVariables.DOCKER_HOST = "unix:/${config.home.homeDirectory}/.colima/default/docker.sock";
     };
+
+  hostModules.m2.system = {
+    imports = [
+      darwinModules.nix
+      darwinModules.user
+      darwinModules.desktop
+      darwinModules.docker
+      darwinModules.fprint
+    ];
+
+    networking.hostName = "m2";
+    networking.computerName = "m2";
+    networking.localHostName = "m2";
+
+    system.stateVersion = 6;
+  };
 }

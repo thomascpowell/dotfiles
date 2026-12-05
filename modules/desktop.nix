@@ -1,11 +1,28 @@
 { config, ... }:
 
 let
-  inherit (config.flake) homeModules;
-  inherit (config.flake) nixosModules;
+  inherit (config.flake) darwinModules homeModules nixosModules;
 in
 
 {
+  flake.darwinModules.desktop =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = with pkgs; [
+        keepassxc
+      ];
+
+      imports = [
+        # general
+        darwinModules.fonts
+        darwinModules.macos
+        # applications
+        darwinModules.ghostty
+        # wm
+        darwinModules.aerospace
+      ];
+    };
+
   flake.homeModules.desktop =
     { pkgs, ... }:
     {

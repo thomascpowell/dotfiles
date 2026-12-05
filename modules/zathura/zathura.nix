@@ -1,14 +1,8 @@
 {
   flake.homeModules.zathura =
+    { pkgs, ... }:
     {
-      lib,
-      config,
-      pkgs,
-      ...
-    }:
-
-    {
-      home.packages = lib.optionals config.device.is_nixos [ pkgs.zathura ];
+      home.packages = [ pkgs.zathura ];
       xdg.configFile."zathura" = {
         source = ./config;
         recursive = true;

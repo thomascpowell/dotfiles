@@ -1,14 +1,8 @@
 {
   flake.homeModules.nvim =
+    { pkgs, ... }:
     {
-      lib,
-      config,
-      pkgs,
-      ...
-    }:
-
-    {
-      home.packages = lib.optionals config.device.is_nixos [ pkgs.neovim ];
+      home.packages = [ pkgs.neovim ];
       xdg.configFile."nvim" = {
         source = ./config;
         recursive = true;

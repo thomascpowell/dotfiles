@@ -1,14 +1,8 @@
 {
   flake.homeModules.mpv =
+    { pkgs, ... }:
     {
-      lib,
-      config,
-      pkgs,
-      ...
-    }:
-
-    {
-      home.packages = lib.optionals config.device.is_nixos [ pkgs.mpv-unwrapped ];
+      home.packages = [ pkgs.mpv-unwrapped ];
       xdg.configFile."mpv" = {
         source = ./config;
         recursive = true;

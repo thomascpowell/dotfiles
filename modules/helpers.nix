@@ -15,8 +15,8 @@
           nh
           (writeShellScriptBin "ns" "nix shell nixpkgs#$1")
         ]
-        ++ lib.optionals (!config.device.is_nixos) [
-          (writeShellScriptBin "hms" "nh home switch ${lib.escapeShellArg config.device.dotfiles_path} --configuration ${lib.escapeShellArg config.device.hostname}")
+        ++ lib.optionals config.device.is_darwin [
+          (writeShellScriptBin "drs" "nh darwin switch ${lib.escapeShellArg config.device.dotfiles_path} -H ${lib.escapeShellArg config.device.hostname}")
         ]
         ++ lib.optionals config.device.is_nixos [
           (writeShellScriptBin "rhm" "systemctl restart home-manager-${lib.escapeShellArg config.home.username}.service")

@@ -14,4 +14,15 @@
 
       programs.zsh.enable = true;
     };
+
+  flake.darwinModules.user = {
+    system.primaryUser = "t";
+
+    users.users.t = {
+      name = "t";
+      home = "/Users/t";
+    };
+
+    programs.zsh.enable = true;
+  };
 }

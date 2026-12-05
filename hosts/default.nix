@@ -6,7 +6,12 @@
 }:
 
 let
-  inherit (inputs) home-manager nixos-hardware nixpkgs;
+  inherit (inputs)
+    home-manager
+    nix-darwin
+    nixos-hardware
+    nixpkgs
+    ;
   hosts = config.hostModules;
 
   unfreePackages = [
@@ -16,18 +21,11 @@ let
 
   allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) unfreePackages;
 
-  mkPkgs =
-    system:
-    import nixpkgs {
-      inherit system;
-      config.allowUnfreePredicate = allowUnfreePredicate;
-    };
-
-  unfreeNixosModule = {
+  unfreeModule = {
     nixpkgs.config.allowUnfreePredicate = allowUnfreePredicate;
   };
 
-  homeManagerNixosModule = {
+  homeManagerModule = {
     home-manager.useGlobalPkgs = true;
     home-manager.useUserPackages = true;
   };
@@ -37,10 +35,26 @@ let
     nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        unfreeNixosModule
+        unfreeModule
         hosts.${name}.system
         home-manager.nixosModules.home-manager
-        homeManagerNixosModule
+        homeManagerModule
+        {
+          home-manager.users.t = hosts.${name}.home;
+        }
+      ]
+      ++ extraModules;
+    };
+
+  mkDarwin =
+    name: extraModules:
+    nix-darwin.lib.darwinSystem {
+      modules = [
+        { nixpkgs.hostPlatform = "aarch64-darwin"; }
+        unfreeModule
+        hosts.${name}.system
+        home-manager.darwinModules.home-manager
+        homeManagerModule
         {
           home-manager.users.t = hosts.${name}.home;
         }
@@ -68,9 +82,6 @@ in
       nixos-hardware.nixosModules.lenovo-thinkpad-x1-13th-gen
     ];
 
-    flake.homeConfigurations.m2 = home-manager.lib.homeManagerConfiguration {
-      pkgs = mkPkgs "aarch64-darwin";
-      modules = [ hosts.m2.home ];
-    };
+    flake.darwinConfigurations.m2 = mkDarwin "m2" [ ];
   };
 }

@@ -8,9 +8,7 @@ in
   hostModules.thinkpad.home = {
     imports = [
       homeModules.base
-      # desktop
       homeModules.desktop
-      # dev
       homeModules.slop
     ];
 

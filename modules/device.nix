@@ -7,6 +7,11 @@
         default = false;
       };
 
+      options.device.is_darwin = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+      };
+
       options.device.hostname = lib.mkOption {
         type = lib.types.str;
       };

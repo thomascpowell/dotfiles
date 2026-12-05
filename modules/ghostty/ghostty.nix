@@ -1,13 +1,18 @@
 {
+  flake.darwinModules.ghostty =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.ghostty-bin ];
+    };
+
   flake.homeModules.ghostty =
     {
       lib,
-      config,
       pkgs,
       ...
     }:
     {
-      home.packages = lib.optionals config.device.is_nixos [ pkgs.ghostty ];
+      home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.ghostty ];
       xdg.configFile."ghostty" = {
         source = ./config;
         recursive = true;
