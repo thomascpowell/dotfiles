@@ -10,6 +10,8 @@ in
       homeModules.base
       homeModules.desktop
       homeModules.slop
+      homeModules.languages
+      homeModules.cli
     ];
 
     device.hostname = "thinkpad";

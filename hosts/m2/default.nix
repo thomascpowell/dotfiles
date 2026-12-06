@@ -13,6 +13,8 @@ in
       homeModules.mpv
       homeModules.vesktop
       homeModules.slop
+      homeModules.languages
+      homeModules.cli
     ];
 
     device.hostname = "m2";

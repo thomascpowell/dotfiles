@@ -37,8 +37,6 @@ in
       imports = [
         homeModules.device
         homeModules.helpers
-        homeModules.languages
-        homeModules.cli
       ];
 
       home.username = "t";
