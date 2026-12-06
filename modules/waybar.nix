@@ -1,19 +1,14 @@
-let
-  term = cmd: "ghostty -e ${cmd}";
-in
 {
   flake.homeModules.waybar =
     {
       config,
       pkgs,
-      lib,
       ...
     }:
     let
-      inherit (config.theme) colors;
+      inherit (config.theme) colors fonts;
     in
     {
-
       home.packages = with pkgs; [
         bluetui
         wifitui
@@ -32,7 +27,6 @@ in
           modules-left = [
             "niri/workspaces"
           ];
-          modules-center = [ ];
           modules-right = [
             "battery"
             "pulseaudio"
@@ -52,7 +46,6 @@ in
             format-charging = "{capacity}+";
             format-plugged = "{capacity}+";
             states = {
-              warning = 20;
               critical = 10;
             };
           };
@@ -64,7 +57,6 @@ in
             format-disconnected = "";
             format-disabled = "";
             tooltip-format = "{essid} {ifname} {ipaddr}";
-            on-click = term (lib.getExe pkgs.wifitui);
           };
 
           bluetooth = {
@@ -73,13 +65,11 @@ in
             format-disabled = "";
             format-connected = "BTH";
             tooltip-format-connected = "{device_alias}";
-            on-click = term (lib.getExe pkgs.bluetui);
           };
 
           pulseaudio = {
             format = "VOL {volume}";
             format-muted = "VOL MUTE";
-            on-click = term (lib.getExe pkgs.pulsemixer);
             on-click-right = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
             scroll-step = 5;
           };
@@ -89,31 +79,56 @@ in
             scroll-step = 5;
           };
 
-          "clock" = {
+          clock = {
             format = "{:%I:%M}";
-            tooltip = true;
             tooltip-format = "{:%m/%d}";
           };
         };
 
         style = ''
-          @define-color theme_bg_color ${colors.bg};
-          @define-color theme_fg_color ${colors.fg};
-          @define-color theme_base_color ${colors.bg_base};
-          @define-color theme_text_color ${colors.fg};
-          @define-color theme_selected_bg_color ${colors.bg_selected};
-          @define-color theme_selected_fg_color ${colors.fg};
-          @define-color insensitive_bg_color ${colors.bg_alt};
-          @define-color insensitive_fg_color ${colors.fg_muted};
-          @define-color insensitive_base_color ${colors.bg_alt};
+          * {
+            font-family: "${fonts.mono}", monospace;
+            font-size: 16px;
+            min-height: 0;
+            border: none;
+            border-radius: 0;
+            color: ${colors.fg_muted};
+          }
 
-          @define-color red ${colors.red};
-          @define-color green ${colors.green};
-          @define-color yellow ${colors.orange};
-          @define-color blue ${colors.blue};
-          @define-color dim ${colors.gray4};
+          window#waybar {
+            background: transparent;
+          }
 
-          ${builtins.readFile ./config/style.css}
+          tooltip {
+            background: ${colors.bg_base};
+          }
+
+          tooltip label {
+            color: ${colors.fg};
+          }
+
+          #workspaces {
+            padding-left: 2px;
+          }
+
+          #workspaces button {
+            padding: 0 6px;
+            background: transparent;
+            box-shadow: none;
+          }
+
+          #workspaces button label {
+            color: inherit;
+          }
+
+          #workspaces button.urgent,
+          #battery.critical {
+            color: ${colors.red};
+          }
+
+          #clock {
+            padding-right: 8px;
+          }
         '';
       };
     };
