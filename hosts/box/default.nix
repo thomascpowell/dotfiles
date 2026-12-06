@@ -12,6 +12,7 @@ in
 
     device.hostname = "box";
     device.is_nixos = true;
+    home.stateVersion = "26.05";
   };
 
   hostModules.box.system = {
@@ -22,6 +23,7 @@ in
     ];
 
     networking.hostName = "box";
+    system.stateVersion = "26.05";
 
     services.openssh = {
       enable = true;
@@ -32,5 +34,6 @@ in
         PermitRootLogin = "no";
       };
     };
+
   };
 }

@@ -29,8 +29,6 @@ in
         git
         vim
       ];
-
-      system.stateVersion = "26.05";
     };
 
   flake.homeModules.base =
@@ -45,6 +43,5 @@ in
 
       home.username = "t";
       home.homeDirectory = if config.device.is_nixos then "/home/t" else "/Users/t";
-      home.stateVersion = "26.05";
     };
 }

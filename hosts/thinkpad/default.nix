@@ -15,6 +15,8 @@ in
     device.hostname = "thinkpad";
     device.is_nixos = true;
     device.dpi = 120;
+
+    home.stateVersion = "26.05";
   };
 
   hostModules.thinkpad.system =
@@ -63,5 +65,7 @@ in
       environment.systemPackages = with pkgs; [
         gcc
       ];
+
+      system.stateVersion = "26.05";
     };
 }

@@ -5,23 +5,21 @@ let
 in
 
 {
-  hostModules.m2.home =
-    { config, ... }:
-    {
-      imports = [
-        homeModules.base
-        homeModules.theme
-        homeModules.ghostty
-        homeModules.mpv
-        homeModules.vesktop
-        homeModules.slop
-      ];
+  hostModules.m2.home = {
+    imports = [
+      homeModules.base
+      homeModules.theme
+      homeModules.ghostty
+      homeModules.mpv
+      homeModules.vesktop
+      homeModules.slop
+    ];
 
-      device.hostname = "m2";
-      device.is_darwin = true;
+    device.hostname = "m2";
+    device.is_darwin = true;
 
-      home.sessionVariables.DOCKER_HOST = "unix:/${config.home.homeDirectory}/.colima/default/docker.sock";
-    };
+    home.stateVersion = "26.05";
+  };
 
   hostModules.m2.system = {
     imports = [
