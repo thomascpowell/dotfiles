@@ -15,14 +15,21 @@
         default = [ ];
       };
 
-      # claudeslop
       claudeCommands = lib.concatMap (cmd: [
         "Bash(${cmd})"
         "Bash(${cmd} *)"
       ]);
 
-      # googleslop
       agyCommands = map (cmd: "command(${cmd})");
+
+      codexRules =
+        decision:
+        map (
+          cmd:
+          "prefix_rule(pattern = ${
+            builtins.toJSON (lib.filter (s: s != "") (lib.splitString " " cmd))
+          }, decision = ${builtins.toJSON decision})"
+        );
     in
 
     {
@@ -36,7 +43,6 @@
           allow_command = [
             "git diff"
             "git status"
-            "nix flake check"
             "grep"
             "cat"
             "ls"
@@ -45,10 +51,6 @@
             "sudo"
             "gh"
             "git push"
-            "git commit"
-            "git add"
-            "git rebase"
-            "git merge"
             "curl"
             "wget"
             "ssh"
@@ -70,8 +72,12 @@
             };
             permissions = {
               allow = claudeCommands permissions.allow_command;
-              deny = claudeCommands permissions.deny_command;
+              deny = claudeCommands permissions.deny_command ++ [ "Edit(//**/.git/**)" ];
               disableBypassPermissionsMode = "disable";
+            };
+            sandbox = {
+              enabled = true;
+              filesystem.denyWrite = [ ".git" ];
             };
             spinnerVerbs = {
               mode = "replace";
@@ -84,6 +90,23 @@
           };
         };
 
+        programs.codex = {
+          enable = true;
+          package = pkgs.codex;
+          mutableSettings = true;
+          settings = {
+            sandbox_mode = "workspace-write";
+            check_for_update_on_startup = false;
+            analytics.enabled = false;
+            feedback.enabled = false;
+          };
+          rules.slop =
+            lib.concatStringsSep "\n" (
+              codexRules "allow" permissions.allow_command ++ codexRules "forbidden" permissions.deny_command
+            )
+            + "\n";
+        };
+
         home.packages = [ pkgs.antigravity-cli ];
         home.file.".gemini/antigravity-cli/settings.json" = {
           force = true;
@@ -93,8 +116,13 @@
             editorMode = "vim";
             notifications = true;
             vimInsertFirst = true;
+            enableTerminalSandbox = true;
             permissions = {
-              allow = agyCommands permissions.allow_command;
+              allow = agyCommands permissions.allow_command ++ [
+                "read_file(/nix/store)"
+                "read_file(/nix/var/nix/profiles)"
+                "read_file(/run/current-system)"
+              ];
               deny = agyCommands permissions.deny_command;
             };
           };

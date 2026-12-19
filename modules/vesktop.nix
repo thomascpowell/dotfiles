@@ -24,6 +24,7 @@
           splashColor = colors.fg;
           enableSplashScreen = false;
         };
+        mutableSettings = true;
       };
     };
 }
