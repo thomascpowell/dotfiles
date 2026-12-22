@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   flake.homeModules.slop =
     {
@@ -60,7 +61,7 @@
 
         programs.claude-code = {
           enable = true;
-          package = pkgs.claude-code;
+          package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
           configDir = "${config.xdg.configHome}/claude";
           settings = {
             env = {

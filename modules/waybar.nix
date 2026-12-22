@@ -26,6 +26,7 @@
           spacing = 14;
           modules-left = [
             "niri/workspaces"
+            "sway/workspaces"
           ];
           modules-right = [
             "battery"
@@ -37,6 +38,11 @@
           ];
 
           "niri/workspaces" = {
+            format = "WS {index}";
+            current-only = true;
+          };
+
+          "sway/workspaces" = {
             format = "WS {index}";
             current-only = true;
           };

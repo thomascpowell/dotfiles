@@ -1,18 +1,11 @@
-{ config, ... }:
-
-let
-  inherit (config.flake) homeModules;
-in
 {
   flake.homeModules.niri =
     {
-      config,
       lib,
       pkgs,
       ...
     }:
     let
-      lock = "${lib.getExe config.programs.swaylock.package} -f";
       niri = lib.getExe pkgs.niri;
     in
     {
@@ -31,56 +24,18 @@ in
         '')
       ];
 
-      imports = [
-        homeModules.grim
-        homeModules.waybar
-        homeModules.rofi
-      ];
-
       xdg.configFile."niri" = {
         source = ./config;
         recursive = true;
       };
       services.polkit-gnome.enable = true;
 
-      programs.swaylock = {
-        enable = true;
-        settings = {
-          color = "000000";
-          no-unlock-indicator = true;
-        };
-      };
-
-      services.swayidle = {
-        enable = true;
-        events = {
-          before-sleep = lock;
-          lock = lock;
-        };
-        timeouts = [
-          {
-            timeout = 300;
-            command = lock;
-          }
-          {
-            timeout = 330;
-            command = "${niri} msg action power-off-monitors";
-          }
-        ];
-      };
-
-      systemd.user.services.swaybg = {
-        Unit = {
-          Description = "Wallpaper";
-          PartOf = [ "graphical-session.target" ];
-          After = [ "graphical-session.target" ];
-        };
-        Service = {
-          ExecStart = "${lib.getExe pkgs.swaybg} -m fill -i ${../../misc/wall/mountain.jpg}";
-          Restart = "on-failure";
-        };
-        Install.WantedBy = [ "graphical-session.target" ];
-      };
+      services.swayidle.timeouts = [
+        {
+          timeout = 330;
+          command = "${niri} msg action power-off-monitors";
+        }
+      ];
     };
 
   flake.nixosModules.niri =

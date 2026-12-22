@@ -45,9 +45,16 @@ in
         homeModules.mpv
         homeModules.zathura
         homeModules.vesktop
+        homeModules.grim
         homeModules.mako
+        homeModules.rofi
+        homeModules.swaybg
+        homeModules.swayidle
+        homeModules.swaylock
+        homeModules.waybar
         # wm
         homeModules.niri
+        homeModules.sway
       ];
     };
 
@@ -58,6 +65,7 @@ in
       nixosModules.disk_utils
       # wm
       nixosModules.niri
+      nixosModules.sway
     ];
   };
 }
